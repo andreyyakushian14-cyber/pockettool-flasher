@@ -1,0 +1,13 @@
+{
+  "name": "PocketTool (CYD · beta)",
+  "version": "1.0-beta",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "firmware-cyd-merged.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

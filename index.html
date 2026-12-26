@@ -86,6 +86,7 @@
     padding:4px 9px;border-radius:999px;text-transform:uppercase}
   .tag.rdy{background:rgba(61,220,132,.16);color:var(--good);border:1px solid rgba(61,220,132,.4)}
   .tag.soon{background:rgba(255,207,77,.12);color:var(--warn);border:1px solid rgba(255,207,77,.32)}
+  .tag.beta{background:rgba(120,100,255,.16);color:#9d8cff;border:1px solid rgba(157,140,255,.45)}
   .dev.soon{opacity:.74}
   .dev.soon .pic img{filter:drop-shadow(0 12px 16px rgba(0,0,0,.5)) grayscale(.45) opacity(.9)}
   .dev.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),0 22px 44px -26px #000}
@@ -154,7 +155,7 @@
     <div class="hero">
       <div class="wave">👋</div>
       <h1>Hey there!</h1>
-      <p class="sub">This is the <b>PocketTool</b> installer — a multitool firmware for the M5StickC. Pick your stick and flash it right from the browser. No PlatformIO, no Arduino.</p>
+      <p class="sub">This is the <b>PocketTool</b> installer — a multitool firmware for ESP32 pocket devices. Pick your board and flash it right from the browser. No PlatformIO, no Arduino.</p>
       <div class="chips">
         <span class="chip" style="animation-delay:.05s">⚡ One click</span>
         <span class="chip" style="animation-delay:.12s">🔌 Over USB-C</span>
@@ -168,7 +169,7 @@
   <!-- SCREEN 2 -->
   <section class="screen" id="sDevices">
     <h2 class="t">Choose your device</h2>
-    <p class="st">Pick your M5StickC — both sticks are fully supported.</p>
+    <p class="st">Pick your board — M5StickC sticks (full) and the CYD (beta).</p>
     <div class="grid" id="devGrid"></div>
     <div class="center backrow"><button class="btn ghost" onclick="go(0)">← Back</button></div>
   </section>
@@ -185,6 +186,7 @@
           <div class="verlbl">Firmware version</div>
           <div class="vers" id="verList"></div>
           <div class="vernotes" id="verNotes"></div>
+          <div class="note" id="devNote" style="display:none;color:#b9a6ff;border-color:rgba(157,140,255,.35);background:rgba(120,100,255,.08)"></div>
 
           <esp-web-install-button id="espBtn" manifest="./manifest.json">
             <button slot="activate" class="btn">🔌 Flash device</button>
@@ -228,6 +230,7 @@ let curVer = VERSIONS[0];
 const DEVICES = [
   {id:'stickc-plus2', nm:'M5StickC Plus2', ch:'ESP32-PICO · 8 MB', ready:true, manifest:'manifest.json',      art:'stickc-plus2.png'},
   {id:'stickc-plus',  nm:'M5StickC Plus',  ch:'ESP32-PICO · 4 MB', ready:true, manifest:'manifest-plus.json', art:'stickc-plus.png'},
+  {id:'cyd', nm:'CYD · Cheap Yellow Display', ch:'ESP32 · 2432S028R · touch', ready:true, beta:true, manifest:'manifest-cyd.json', art:'cyd.png', note:'Beta — touch UI, not yet verified on real hardware. This board has no IR and no motion sensor, so those tools are omitted. If the screen stays white after flashing, your CYD uses the ST7789 panel variant — tell me and I will switch it.'},
 ];
 
 const grid = document.getElementById('devGrid');
@@ -236,7 +239,7 @@ DEVICES.forEach((d,i)=>{
   el.className = 'dev' + (d.ready?'':' soon');
   el.style.animationDelay = (i*0.06)+'s';
   el.innerHTML = `
-    <span class="tag ${d.ready?'rdy':'soon'}">${d.ready?'Ready':'Soon'}</span>
+    <span class="tag ${d.beta?'beta':(d.ready?'rdy':'soon')}">${d.beta?'Beta':(d.ready?'Ready':'Soon')}</span>
     <div class="pic"><img src="${d.art}" alt="${d.nm}" loading="lazy"></div>
     <div class="nm">${d.nm}</div>
     <div class="ch">${d.ch}</div>
@@ -277,6 +280,8 @@ function openFlash(d){
   document.getElementById('flashChip').textContent = d.ch;
   document.getElementById('flashReady').style.display = ready?'block':'none';
   document.getElementById('flashSoon').style.display  = ready?'none':'block';
+  const dn=document.getElementById('devNote');
+  if(d.note){ dn.textContent=d.note; dn.style.display='block'; } else { dn.style.display='none'; }
   if(ready) buildVersions();
   go(2);
 }
