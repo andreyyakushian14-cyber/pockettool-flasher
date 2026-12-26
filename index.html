@@ -219,18 +219,22 @@
 <div class="toast" id="toast">⏳ Soon</div>
 
 <script>
-/* ---------- firmware versions ---------- */
-const VERSIONS = [
-  { v:'5.0', tag:'latest', notes:'~40 tools · Wi-Fi/BLE/IR/Mic · QR · Net Info · LAN scan · Pong/Breakout/2048' },
-  // add older builds here later: { v:'3.0', notes:'...' }
-];
-let curVer = VERSIONS[0];
+/* ---------- firmware versions are defined per device below ---------- */
+let curVer = null;
+const V5NOTES = '~40 tools · Wi-Fi/BLE/IR/Mic · QR · Net Info · LAN scan · Pong/Breakout/2048';
+const V4NOTES = '~33 tools · classic build (no QR / LAN scan / new games)';
 
 /* ---------- devices ---------- */
 const DEVICES = [
-  {id:'stickc-plus2', nm:'M5StickC Plus2', ch:'ESP32-PICO · 8 MB', ready:true, manifest:'manifest.json',      art:'stickc-plus2.png'},
-  {id:'stickc-plus',  nm:'M5StickC Plus',  ch:'ESP32-PICO · 4 MB', ready:true, manifest:'manifest-plus.json', art:'stickc-plus.png'},
-  {id:'cyd', nm:'CYD · Cheap Yellow Display', ch:'ESP32 · 2432S028R · touch', ready:true, beta:true, manifest:'manifest-cyd.json', art:'cyd.png', note:'Beta — touch UI, not yet verified on real hardware. This board has no IR and no motion sensor, so those tools are omitted. If the screen stays white after flashing, your CYD uses the ST7789 panel variant — tell me and I will switch it.'},
+  {id:'stickc-plus2', nm:'M5StickC Plus2', ch:'ESP32-PICO · 8 MB', ready:true, art:'stickc-plus2.png',
+    versions:[ {v:'5.0',tag:'latest',notes:V5NOTES,manifest:'manifest.json'},
+               {v:'4.0',notes:V4NOTES,manifest:'manifest-v4.json'} ]},
+  {id:'stickc-plus',  nm:'M5StickC Plus',  ch:'ESP32-PICO · 4 MB', ready:true, art:'stickc-plus.png',
+    versions:[ {v:'5.0',tag:'latest',notes:V5NOTES,manifest:'manifest-plus.json'},
+               {v:'4.0',notes:V4NOTES,manifest:'manifest-plus-v4.json'} ]},
+  {id:'cyd', nm:'CYD · Cheap Yellow Display', ch:'ESP32 · 2432S028R · touch', ready:true, beta:true, art:'cyd.png',
+    versions:[ {v:'1.0',tag:'beta',notes:'Touch build · Wi-Fi/BLE/QR/LAN · Snake (no IR/IMU on this board)',manifest:'manifest-cyd.json'} ],
+    note:'Beta — touch UI, not yet verified on real hardware. This board has no IR and no motion sensor, so those tools are omitted. If the screen stays white after flashing, your CYD uses the ST7789 panel variant — tell me and I will switch it.'},
 ];
 
 const grid = document.getElementById('devGrid');
@@ -258,7 +262,9 @@ function pick(d, el){
 
 function buildVersions(){
   const vl = document.getElementById('verList'); vl.innerHTML='';
-  VERSIONS.forEach((ver,i)=>{
+  const vers = selected.versions || [];
+  curVer = vers[0];
+  vers.forEach((ver)=>{
     const el=document.createElement('div');
     el.className='ver'+(ver===curVer?' on':'');
     el.innerHTML=`<div class="v">v${ver.v}${ver.tag?` <em>${ver.tag}</em>`:''}</div><div class="d">PocketTool</div>`;
@@ -267,10 +273,10 @@ function buildVersions(){
   });
   applyVersion();
 }
-function selectVersion(ver){ curVer=ver; document.querySelectorAll('.ver').forEach((e,i)=>e.classList.toggle('on',VERSIONS[i]===ver)); applyVersion(); }
+function selectVersion(ver){ curVer=ver; const vers=selected.versions||[]; document.querySelectorAll('.ver').forEach((e,i)=>e.classList.toggle('on',vers[i]===ver)); applyVersion(); }
 function applyVersion(){
-  document.getElementById('verNotes').textContent = curVer.notes || '';
-  document.getElementById('espBtn').setAttribute('manifest', selected.manifest);
+  document.getElementById('verNotes').textContent = curVer ? (curVer.notes||'') : '';
+  if(curVer) document.getElementById('espBtn').setAttribute('manifest', curVer.manifest);
 }
 
 function openFlash(d){

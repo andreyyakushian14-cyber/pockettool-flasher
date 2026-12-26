@@ -1,0 +1,13 @@
+{
+  "name": "PocketTool v4 (M5StickC Plus2)",
+  "version": "4.0",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "firmware-merged-v4.bin", "offset": 0 }
+      ]
+    }
+  ]
+}
