@@ -215,7 +215,7 @@
   </section>
 
   <footer>
-    PocketTool v4 · browser flashing by <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener">ESP Web Tools</a><br>
+    PocketTool v6 · browser flashing by <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener">ESP Web Tools</a><br>
     Device photos © their respective makers (M5Stack · board vendors)
   </footer>
 </div>
@@ -225,16 +225,16 @@
 <script>
 /* ---------- firmware versions are defined per device below ---------- */
 let curVer = null;
-const V5NOTES = '~40 tools · Wi-Fi/BLE/IR/Mic · QR · Net Info · LAN scan · Pong/Breakout/2048';
+const V6NOTES = 'Flipper-style UI · ~44 tools · Battery · Angle · Tally · Metronome · Wi-Fi/BLE/IR/Mic · QR · LAN scan · 7 games';
 const V4NOTES = '~33 tools · classic build (no QR / LAN scan / new games)';
 
 /* ---------- devices ---------- */
 const DEVICES = [
   {id:'stickc-plus2', nm:'M5StickC Plus2', ch:'ESP32-PICO · 8 MB', ready:true, art:'stickc-plus2.png',
-    versions:[ {v:'5.0',tag:'latest',notes:V5NOTES,manifest:'manifest.json'},
+    versions:[ {v:'6.0',tag:'latest',notes:V6NOTES,manifest:'manifest.json'},
                {v:'4.0',notes:V4NOTES,manifest:'manifest-v4.json'} ]},
   {id:'stickc-plus',  nm:'M5StickC Plus',  ch:'ESP32-PICO · 4 MB', ready:true, art:'stickc-plus.png',
-    versions:[ {v:'5.0',tag:'latest',notes:V5NOTES,manifest:'manifest-plus.json'},
+    versions:[ {v:'6.0',tag:'latest',notes:V6NOTES,manifest:'manifest-plus.json'},
                {v:'4.0',notes:V4NOTES,manifest:'manifest-plus-v4.json'} ]},
   {id:'cyd', nm:'CYD · Cheap Yellow Display', ch:'ESP32 · 2432S028R · touch', ready:true, beta:true, art:'cyd.png',
     versions:[ {v:'1.0',tag:'beta',notes:'Touch build · Wi-Fi/BLE/QR/LAN · Snake (no IR/IMU on this board)',manifest:'manifest-cyd.json'} ],
