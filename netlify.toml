@@ -1,0 +1,9 @@
+# PocketTool web installer — static site served from the repo root.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/firmware-merged.bin"
+  [headers.values]
+    Content-Type = "application/octet-stream"
