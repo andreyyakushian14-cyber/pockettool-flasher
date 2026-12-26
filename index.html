@@ -154,7 +154,7 @@
     <div class="hero">
       <div class="wave">👋</div>
       <h1>Hey there!</h1>
-      <p class="sub">This is the <b>PocketTool</b> installer — a multitool firmware for M5 devices. Pick your board and flash it right from the browser. No PlatformIO, no Arduino.</p>
+      <p class="sub">This is the <b>PocketTool</b> installer — a multitool firmware for the M5StickC. Pick your stick and flash it right from the browser. No PlatformIO, no Arduino.</p>
       <div class="chips">
         <span class="chip" style="animation-delay:.05s">⚡ One click</span>
         <span class="chip" style="animation-delay:.12s">🔌 Over USB-C</span>
@@ -168,7 +168,7 @@
   <!-- SCREEN 2 -->
   <section class="screen" id="sDevices">
     <h2 class="t">Choose your device</h2>
-    <p class="st">Tap your M5 board. Firmware is ready for devices marked “Ready”.</p>
+    <p class="st">Pick your M5StickC — both sticks are fully supported.</p>
     <div class="grid" id="devGrid"></div>
     <div class="center backrow"><button class="btn ghost" onclick="go(0)">← Back</button></div>
   </section>
@@ -219,19 +219,15 @@
 <script>
 /* ---------- firmware versions ---------- */
 const VERSIONS = [
-  { v:'4.0', tag:'latest', manifest:'./manifest.json', notes:'Full build · ~30 tools · Wi-Fi/BLE/IR/Mic · menu UI' },
-  // add older builds here later: { v:'3.0', manifest:'./versions/v3/manifest.json', notes:'...' }
+  { v:'4.0', tag:'latest', notes:'Full build · ~30 tools · Wi-Fi/BLE/IR/Mic · menu UI' },
+  // add older builds here later: { v:'3.0', notes:'...' }
 ];
 let curVer = VERSIONS[0];
 
 /* ---------- devices ---------- */
 const DEVICES = [
-  {id:'stickc-plus2', nm:'M5StickC Plus2', ch:'ESP32-PICO · 8 MB', ready:true,  art:'stickc-plus2.png'},
-  {id:'stickc-plus',  nm:'M5StickC Plus',  ch:'ESP32-PICO · 4 MB', ready:false, art:'stickc-plus.png'},
-  {id:'core2',        nm:'M5Stack Core2',  ch:'ESP32 · 16 MB',     ready:false, art:'core2.png'},
-  {id:'cardputer',    nm:'M5Cardputer',    ch:'ESP32-S3 · 8 MB',   ready:false, art:'cardputer.png'},
-  {id:'dial',         nm:'M5Dial',         ch:'ESP32-S3 · round',  ready:false, art:'dial.png'},
-  {id:'atoms3',       nm:'M5AtomS3R',      ch:'ESP32-S3 · mini',   ready:false, art:'atoms3.png'},
+  {id:'stickc-plus2', nm:'M5StickC Plus2', ch:'ESP32-PICO · 8 MB', ready:true, manifest:'manifest.json',      art:'stickc-plus2.png'},
+  {id:'stickc-plus',  nm:'M5StickC Plus',  ch:'ESP32-PICO · 4 MB', ready:true, manifest:'manifest-plus.json', art:'stickc-plus.png'},
 ];
 
 const grid = document.getElementById('devGrid');
@@ -271,7 +267,7 @@ function buildVersions(){
 function selectVersion(ver){ curVer=ver; document.querySelectorAll('.ver').forEach((e,i)=>e.classList.toggle('on',VERSIONS[i]===ver)); applyVersion(); }
 function applyVersion(){
   document.getElementById('verNotes').textContent = curVer.notes || '';
-  document.getElementById('espBtn').setAttribute('manifest', curVer.manifest);
+  document.getElementById('espBtn').setAttribute('manifest', selected.manifest);
 }
 
 function openFlash(d){
